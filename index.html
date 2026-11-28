@@ -61,7 +61,17 @@ a{color:var(--teal)}
 .nav .links a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
 .nav .links a:hover{opacity:1}
 .nav .links a.pill{background:var(--mint);color:var(--night);padding:10px 20px;border-radius:999px;opacity:1;font-weight:700}
-@media (max-width:760px){.nav .links a:not(.pill){display:none}}
+@media (max-width:760px){
+  /* phones: keep the section links, on a second row under the logo */
+  .nav{position:relative}
+  .nav .wrap{height:auto;flex-wrap:wrap;padding-top:16px;row-gap:10px}
+  .nav .links{display:contents}
+  .nav .links a.pill{order:1;margin-left:auto;padding:9px 18px;font-size:14px}
+  .nav .wrap:after{content:"";order:2;flex-basis:100%}
+  .nav .links a:not(.pill){order:3;font-size:14px;margin-right:14px;padding:4px 0}
+  .nav .links a:not(.pill):last-of-type{margin-right:0}
+  .nav .links a[href="#try"]{display:none} /* the hero already has "Try an ECG now" */
+}
 
 /* hero */
 .hero{position:relative;background:var(--night);color:#fff;overflow:hidden;
@@ -83,6 +93,7 @@ h1{text-wrap:balance;font:800 clamp(44px,6.6vw,80px)/1 var(--head);letter-spacin
 .phone{justify-self:center;width:min(290px,76vw);aspect-ratio:9/16;border-radius:40px;padding:10px;background:#0B1F33;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1),0 0 80px rgba(25,211,162,.18);transform:rotate(2.2deg)}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:31px;display:block;background:#0B1F33}
 @media (max-width:860px){.hero>.wrap{grid-template-columns:1fr;padding-top:112px;gap:36px}.phone{transform:none}}
+@media (max-width:760px){.hero>.wrap{padding-top:28px}}
 
 /* monitor strip */
 .mon{position:relative;height:176px;background:var(--screen);border-top:1px solid rgba(25,211,162,.25);
@@ -194,7 +205,8 @@ h2{font:800 clamp(30px,4.6vw,52px)/1.06 var(--head);letter-spacing:-.03em;color:
 .teams{background:var(--bg);padding:56px 0}
 .partners{background:#fff;padding:64px 0}
 .partners .sub{color:var(--muted);margin:0 0 26px}
-.pgrid2{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:center}
+.pgrid2{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+.pgrid2 .side{padding-top:24px}
 .pgrid2 .side p{margin:14px 0 0}
 @media (max-width:900px){.pgrid2{grid-template-columns:1fr}}
 .teams .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
@@ -236,8 +248,9 @@ textarea{min-height:120px;resize:vertical}
 /* footer */
 .socs{display:flex;gap:10px;margin:12px 0 6px}.socs .soc{width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
 footer{background:var(--screen);color:#B3C4D4;padding:52px 0 36px;font-size:14px}
-footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
+@media (max-width:1000px){footer .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){footer .cols{grid-template-columns:1fr}}
 footer h4{color:#fff;margin:0 0 8px;font-size:15px}
 footer p{margin:0 0 10px}
 footer a{color:#fff}
