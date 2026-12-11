@@ -252,7 +252,7 @@ footer a{color:#fff}
 <div class="hero" id="top">
 <header class="nav"><div class="wrap">
   <a href="#top" aria-label="Brraio home"><img src="logo-horizontal-white.png" alt="Brraio" width="143" height="38"></a>
-  <nav class="links"><a href="#try">Try one</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="partners/">Supporters</a><a href="blog/">Blog</a><a class="pill" href="https://brraio.netlify.app/">Open Brraio</a></nav>
+  <nav class="links"><a href="#try">Try one</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="partners/">Supporters</a><a href="blog/">Blog</a><a href="embed/">For teachers</a><a class="pill" href="https://brraio.netlify.app/">Open Brraio</a></nav>
 </div></header>
   <div class="wrap">
     <div>
@@ -413,7 +413,7 @@ footer a{color:#fff}
     <div><h4>Privacy</h4><p>We collect only what we need to run your account: your first name, email, profession and learning progress. We never sell your details, and payments are handled securely by Stripe. <a href="privacy/">Read our privacy policy</a>.</p></div>
   </div>
   <p class="legal">Part of <a href="https://combined-education.netlify.app">Combined Education</a> by Jones Combined Industries Pty Ltd · ABN 34 674 614 558<br>Support: <a href="mailto:jc.industries.au@gmail.com">jc.industries.au@gmail.com</a> · <a href="https://combined-education.netlify.app">More apps from Combined Education</a><br><a href="/brraio-site/refunds/">Refund policy</a> · <a href="/brraio-site/cancellations/">Cancellation policy</a> · <a href="/brraio-site/terms/">Terms of use</a> · <a href="/brraio-site/privacy/">Privacy policy</a></p>
-  <p class="legal">© 2026 JoYo Group Pty Ltd. <a href="partners/">Supporters</a> · <a href="partners/join/">Become a supporter</a> · <a href="https://brraio.netlify.app/">Open Brraio</a></p>
+  <p class="legal">© 2026 JoYo Group Pty Ltd. <a href="partners/">Supporters</a> · <a href="partners/join/">Become a supporter</a> · <a href="embed/">Free ECG strips for teachers</a> · <a href="https://brraio.netlify.app/">Open Brraio</a></p>
 </div></footer>
 
 <script>
@@ -463,7 +463,7 @@ footer a{color:#fff}
     var b=e.target.closest(".opt"); if(!b||b.disabled)return;
     var ok=b.dataset.k==="b";
     [].forEach.call(opts.querySelectorAll(".opt"),function(o){o.disabled=true;if(o.dataset.k==="b")o.classList.add("right");else if(o===b)o.classList.add("wrong");else o.classList.add("dim");});
-    res.innerHTML='<div class="res"><p><b>'+(ok?"Spot on.":"Not quite.")+' It\'s atrial fibrillation.</b></p><p>The rhythm is irregularly irregular, the baseline wobbles, and there are no clear P waves before the narrow QRS complexes.</p><a class="btn go" href="https://brraio.netlify.app/">Practise hundreds more, free</a> <button type="button" class="btn ghost2" id="chal" style="margin-top:10px">Challenge a colleague</button><p id="chalMsg" class="tiny" role="status" style="overflow-wrap:anywhere"></p></div>';
+    res.innerHTML='<div class="res"><p><b>'+(ok?"Spot on.":"Not quite.")+' It\'s atrial fibrillation.</b></p><p>The rhythm is irregularly irregular, the baseline wobbles, and there are no clear P waves before the narrow QRS complexes.</p><a class="btn go" href="https://brraio.netlify.app/?src=site_try&try">Try 5 more, no sign-up</a> <button type="button" class="btn ghost2" id="chal" style="margin-top:10px">Challenge a colleague</button><p id="chalMsg" class="tiny" role="status" style="overflow-wrap:anywhere"></p></div>';
     var ch=document.getElementById("chal");
     if(ch)ch.addEventListener("click",function(){
       var u="https://joyoapps.github.io/brraio-site/?utm_source=challenge&utm_medium=share#try",
